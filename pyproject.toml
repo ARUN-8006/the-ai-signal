@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "the-ai-signal"
+version = "0.1.0"
+description = "Auditable asynchronous AI ecosystem intelligence ingestion pipeline"
+requires-python = ">=3.10"
+dependencies = [
+  "aiohttp>=3.9.5",
+  "beautifulsoup4>=4.12.3",
+  "feedparser>=6.0.11",
+  "python-dateutil>=2.9.0",
+  "python-dotenv>=1.0.1",
+  "pydantic>=2.7.1",
+  "tenacity>=8.3.0",
+  "aiosqlite>=0.20.0",
+  "pandas>=2.2.2",
+  "openpyxl>=3.1.5",
+  "tqdm>=4.66.4",
+  "google-generativeai>=0.8.3"
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.2.2", "pytest-asyncio>=0.23.7", "ruff>=0.5.0"]
+
+[project.scripts]
+ai-signal = "ai_signal.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+norecursedirs = ["backups", ".venv", ".git", "build", "dist"]

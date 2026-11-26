@@ -1,0 +1,46 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+data/*.db
+data/*.csv
+data/*.xlsx
+exports/
+.DS_Store
+# Local secrets (keep the safe template public)
+.env.*
+!.env.example
+*.pem
+*.key
+credentials*.json
+service-account*.json
+
+# Local databases and generated exports
+data/
+exports/
+
+# Local environments, caches and build metadata
+.ruff_cache/
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# Local backups and audit artifacts
+.audit_backups/
+backups/
+*.bak
+*.pre_*_backup
+docs/*_pre_update_backup/
+
+# Temporary diagnostics and inspection artifacts
+inspection.txt
+int
+type
+Write-Host
+p*_diagnostic.py
+p2_*.py
+news_review.py
